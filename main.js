@@ -6,17 +6,17 @@ const carouselData = new Map([
         description: "Step into virtual worlds that make exercise exciting - from running on alien terrains to boxing in zero gravity"
     }],
     [2, {
-        imageUrl: "images/Image_fx2.jpg", // Change to your image path
+        imageUrl: "images/Image_fx2.jpg",
         title: "Performance Metrics",
         description: "Track calories, heart rate, and performance in real time, so you always know how far you've come."
     }],
     [3, {
-        imageUrl: "images/Image_fx3.jpg", // Change to your image path
+        imageUrl: "images/Image_fx3.jpg",
         title: "Global Community",
         description: "Connect, compete, and collaborate with fitness lovers across the globe in shared VR spaces."
     }],
     [4, {
-        imageUrl: "images/Image_fx4.jpg", // Change to your image path
+        imageUrl: "images/Image_fx4.jpg",
         title: "Adaptive Training",
         description: "Smart AI coaches that adapt your workouts to match your goals — whether it’s endurance, strength, or fun"
     }]
@@ -29,66 +29,70 @@ document.addEventListener('DOMContentLoaded', function() {
         type:"chars,words,lines",
         mask: "lines"
     });
-    tl.from(".hero-text h1", {
-        x: -500, 
+    tl.to(".hero-text h1", {
+        x: 0, 
         duration: 1,
     }, "start");
-    tl.set(".hero-text h1", { clearProps: "all" })
+
 
     tl.from(split.words, {
         y: 50,
-        opacity: 0,
+        opacity: 1,
         duration: 0.5, 
         ease: "power4",
         stagger: 0.02,
-        onComplete: () => split.revert()
+        // onComplete: () => split.revert()
     });
 
-    tl.from(".cta-button", {
-        x: -500, 
+    tl.to(".cta-button", {
+        x: 0, 
         duration: 1,
     }, "start");
-    tl.set(".cta-button", { clearProps: "all" })
+    // tl.set(".cta-button", { clearProps: "all" })
 
-    tl.from(".navbar", {
-        y: -300,
+    tl.to(".navbar", {
+        y: 0,
         duration: 1,
+        opacity: 1,
     });
-    tl.set(".navbar", { clearProps: "all" })
+
 
     // Vr set
-    tl.from(".vr-image", {
-        opacity: 0,
-        scale: 0,
+    tl.to(".vr-image", {
+        opacity: 1,
         duration: 0.5,
     });
-    tl.set(".vr-image", { clearProps: "all" })
 
-    tl.from(".bubble-1", {
-        scale: 0,
+
+    tl.to(".bubble-1", {
+        scale: 1,
         duration: 0.5,
+        opacity: 1,
         ease: "back.out(1.5)",
         delay:0.5
     })
-    tl.set(".bubble-1", { clearProps: "all" })
-    tl.from(".bubble-2", {
-        scale: 0,
+
+    tl.to(".bubble-2", {
+        scale: 1,
         duration: 0.5,
+        opacity: 1,
         ease: "back.out(1.5)",
     })
-    tl.set(".bubble-2", { clearProps: "all" })
-    tl.from(".bubble-3", {
-        scale: 0,
+
+    tl.to(".bubble-3", {
+        scale: 1,
         duration: 0.5,
+        opacity: 1,
         ease: "back.out(1.5)",
     });
-    tl.set(".bubble-3", { clearProps: "all" })
-    tl.from(".bubble-4", {
-        scale: 0,
+
+    tl.to(".bubble-4", {
+        scale: 1,
         duration: 0.5,
+        opacity: 1,
         ease: "back.out(1.5)",
     });
-    tl.set(".bubble-4", { clearProps: "all" })
+
 
 
     // Wait for Timeline to finish
@@ -96,7 +100,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Floating bubbles animation enhancement
         const bubbles = document.querySelectorAll('.bubble');
         bubbles.forEach((bubble, index) => {
-            bubble.style.animation = `float 3s ease-in-out infinite`
+            bubble.style.animation = `float 3s ease-in-out infinite`;
             // Add random movement
             setInterval(() => {
                 const randomX = (Math.random() - 0.5) * 20;
@@ -216,7 +220,6 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Initialize transitions and carousel
     initializeTransitions();
-    // updateCarousel(currentIndex);
 
     // Navigation scroll effect
     const navbar = document.querySelector('.navbar');
@@ -239,6 +242,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const nav_container = document.querySelector(".modal-overlay");
     const logo_container = document.querySelector(".modal-overlay .nav-logo");
     const Links = document.querySelectorAll('.nav-links a');
+    const width = window.innerWidth;
     
     function open_nav() {
         nav_container.classList.toggle("active");
@@ -264,7 +268,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 setTimeout(() => {
                     navLinks.classList.toggle('active');
                     cancel_button.classList.toggle('active');
-                    logo_container.classList.toggle('active');
+
+                    // only add logo if it's not mobile
+                    if (width > 768) {
+                        logo_container.classList.toggle('active');
+                    }
                 }, 200)
             }, 300)
         }, 2100);
@@ -273,7 +281,11 @@ document.addEventListener('DOMContentLoaded', function() {
     function close_nav() {
         navLinks.classList.toggle('active');
         cancel_button.classList.toggle('active');
-        logo_container.classList.toggle('active');
+
+        // only add logo if it's not mobile
+        if (width > 768) {
+            logo_container.classList.toggle('active');
+        }
         setTimeout(() => {
             right_nav.classList.toggle("invisible");
             left_nav.classList.toggle("invisible");
@@ -413,34 +425,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Add loading state to the page
-    // Pricing toggle functionality
-    const pricingToggle = document.getElementById('pricing-toggle');
-    const monthlyPrices = document.querySelectorAll('.monthly-price');
-    const yearlyPrices = document.querySelectorAll('.yearly-price');
-    const toggleLabels = document.querySelectorAll('.toggle-label');
-    
-    if (pricingToggle) {
-        pricingToggle.addEventListener('change', function() {
-            if (this.checked) {
-                // Show yearly prices
-                monthlyPrices.forEach(price => price.style.display = 'none');
-                yearlyPrices.forEach(price => price.style.display = 'inline');
-                toggleLabels[0].classList.remove('active');
-                toggleLabels[1].classList.add('active');
-            } else {
-                // Show monthly prices
-                monthlyPrices.forEach(price => price.style.display = 'inline');
-                yearlyPrices.forEach(price => price.style.display = 'none');
-                toggleLabels[0].classList.add('active');
-                toggleLabels[1].classList.remove('active');
-            }
-        });
-        
-        // Set initial state
-        toggleLabels[0].classList.add('active');
-    }
-
     // Add pricing card hover effects
     const pricingCards = document.querySelectorAll('.pricing-card');
     pricingCards.forEach(card => {
@@ -457,21 +441,21 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Add loading state to the page
-    window.addEventListener('load', function() {
-        document.body.classList.add('loaded');
+    // // Add loading state to the page
+    // window.addEventListener('load', function() {
+    //     document.body.classList.add('loaded');
         
-        // Trigger initial animations
-        setTimeout(() => {
-            const heroElements = document.querySelectorAll('.hero-text h1, .hero-text p, .cta-button');
-            heroElements.forEach((element, index) => {
-                setTimeout(() => {
-                    element.style.opacity = '1';
-                    element.style.transform = 'translateY(0)';
-                }, index * 200);
-            });
-        }, 300);
-    });
+    //     // Trigger initial animations
+    //     setTimeout(() => {
+    //         const heroElements = document.querySelectorAll('.hero-text h1, .hero-text p, .cta-button');
+    //         heroElements.forEach((element, index) => {
+    //             setTimeout(() => {
+    //                 element.style.opacity = '1';
+    //                 element.style.transform = 'translateY(0)';
+    //             }, index * 200);
+    //         });
+    //     }, 300);
+    // });
 
 
     //scroll watcher
